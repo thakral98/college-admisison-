@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Find Top Universities | UG & PG Admissions</title>
+<style>
+body {font-family: Arial; margin:0; background:#f4f6f9;}
+header {background:#0b3d91; color:#fff; padding:20px; text-align:center; position:relative;}
+.header-img {position:absolute; top:10px; right:20px; width:140px; height:auto; border-radius:10px; box-shadow:0 4px 10px rgba(0,0,0,0.2);}
+.container {max-width:900px; margin:30px auto; background:#fff; padding:25px; border-radius:10px; box-shadow:0 0 10px rgba(0,0,0,0.1);}
+h2 {text-align:center;}
+.form-box {max-width:420px; margin:0 auto 20px auto;}
+input, select {width:100%; padding:12px; margin:10px 0; border-radius:6px; border:1px solid #ccc; box-sizing:border-box;}
+button {width:100%; padding:14px; background:#28a745; color:#fff; border:none; border-radius:6px; font-size:16px; cursor:pointer;}
+button:hover {background:#218838;}
+button:disabled {background:#8fc99c; cursor:not-allowed;}
+.features {margin-top:20px;}
+.features li {margin:8px 0;}
+.footer {text-align:center; padding:15px; font-size:14px; color:#666;}
+.badge {display:inline-block; background:#ffe082; color:#000; padding:6px 10px; border-radius:6px; font-weight:bold; margin-bottom:10px;}
+.error {color:red; font-size:13px; margin-top:-5px; display:none;}
+.success {color:#218838; font-size:14px; text-align:center; display:none; margin-top:10px;}
+.blog {background:#eef3ff; padding:20px; border-radius:10px; margin-bottom:20px;}
+.whatsapp-btn {position:fixed; bottom:20px; right:20px; background:#25D366; color:#fff; border:none; border-radius:50px; padding:15px 20px; font-size:16px; cursor:pointer; box-shadow:0 4px 10px rgba(0,0,0,0.2); width:auto;}
+.whatsapp-btn:hover {background:#1ebe5d;}
+@media(max-width:768px){
+  .header-img{width:90px; top:10px; right:10px;}
+}
+</style>
+</head>
+<body>
+
+<header>
+<h1>Find Top Universities for UG & PG Courses</h1>
+<p>Get Admission in NAAC A+ / A++ | WES Approved | QS Ranked Universities</p>
+<img src="graduate-girl.png" alt="Graduate" class="header-img">
+</header>
+
+<div class="container">
+
+<div class="blog">
+<h2>Chase Your Dreams in Top Universities</h2>
+<p>Study in NAAC A+, A++ accredited, WES-approved, QS-ranked universities. Get expert guidance and secure your future today.</p>
+</div>
+
+<h2>Limited Seats | Get Free Counselling</h2>
+
+<div class="form-box">
+<form id="leadForm">
+<input type="text" id="name" name="name" placeholder="Full Name" required>
+<input type="tel" id="mobile" name="mobile" placeholder="Mobile Number" maxlength="10" required>
+<div id="mobileError" class="error">Enter valid 10-digit mobile number</div>
+<input type="email" id="email" name="email" placeholder="Email Address" required>
+<input type="text" id="course" name="course" placeholder="Course Interested" required>
+<input type="text" id="city" name="city" placeholder="City" required>
+
+<select id="level" name="level" required>
+<option value="">Select Course Level</option>
+<option>UG</option>
+<option>PG</option>
+</select>
+
+<select id="mode" name="mode" required>
+<option value="">Study Mode</option>
+<option>Regular</option>
+<option>Online</option>
+<option>Distance</option>
+</select>
+
+<button type="submit" id="submitBtn">Get Free Counselling</button>
+<div id="successMessage" class="success">Thank you! Your details have been submitted.</div>
+</form>
+</div>
+
+</div>
+
+<button class="whatsapp-btn" onclick="openWhatsApp()">WhatsApp</button>
+
+<div class="footer">© 2026 Admission Portal</div>
+
+<script>
+const GOOGLE_SCRIPT_URL = "PASTE_YOUR_GOOGLE_APPS_SCRIPT_WEB_APP_URL_HEREhttps://script.google.com/macros/s/AKfycbyJcdZ49XwJ3XWrHgc1b28miYOWnIpeB0dEaQ4Zk37PtslVSy5rd1PdXAS_oH5rq9y7OA/exec";
+
+function openWhatsApp(){
+  window.open("https://wa.me/917206131386","_blank");
+}
+
+document.getElementById('mobile').addEventListener('input', function() {
+  this.value = this.value.replace(/[^0-9]/g, '').slice(0,10);
+  document.getElementById('mobileError').style.display = 'none';
+});
+
+document.getElementById('leadForm').addEventListener('submit', async function(e){
+  e.preventDefault();
+
+  const mobile = document.getElementById('mobile').value;
+  const mobileError = document.getElementById('mobileError');
+  const successMessage = document.getElementById('successMessage');
+  const submitBtn = document.getElementById('submitBtn');
+
+  mobileError.style.display = 'none';
+  successMessage.style.display = 'none';
+
+  if(!/^\d{10}$/.test(mobile)){
+    mobileError.style.display = 'block';
+    return;
+  }
+
+  if (GOOGLE_SCRIPT_URL.includes("PASTE_YOUR_GOOGLE_APPS_SCRIPT")) {
+    alert("Please add your Google Apps Script Web App URL first.");
+    return;
+  }
+
+  const formData = {
+    name: document.getElementById('name').value.trim(),
+    mobile: mobile,
+    email: document.getElementById('email').value.trim(),
+    course: document.getElementById('course').value.trim(),
+    city: document.getElementById('city').value.trim(),
+    level: document.getElementById('level').value,
+    mode: document.getElementById('mode').value,
+    pageUrl: window.location.href,
+    submittedAt: new Date().toISOString()
+  };
+
+  try {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Submitting...";
+
+    await fetch(GOOGLE_SCRIPT_URL, {
+      method: "POST",
+      mode: "no-cors",
+      headers: {
+        "Content-Type": "text/plain;charset=utf-8"
+      },
+      body: JSON.stringify(formData)
+    });
+
+    this.reset();
+    successMessage.style.display = 'block';
+  } catch (error) {
+    alert("Something went wrong. Please try again.");
+  } finally {
+    submitBtn.disabled = false;
+    submitBtn.textContent = "Get Free Counselling";
+  }
+});
+</script>
+
+</body>
+</html>
